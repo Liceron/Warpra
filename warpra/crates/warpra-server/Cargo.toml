@@ -1,0 +1,79 @@
+[package]
+name = "warpra-server"
+description = "HTTP server for warpra graphs: assistants, threads, runs, crons and store over REST and SSE."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+readme = "README.md"
+
+[lib]
+name = "warpra_server"
+path = "src/lib.rs"
+
+[[bin]]
+name = "warpra-server"
+path = "src/main.rs"
+
+[features]
+default = ["providers"]
+# Registers the real model providers (OpenAI-compatible, Anthropic, Gemini, Ollama, Cohere, Bedrock) for
+# declarative agents. Without it only the offline `fake:` provider is available.
+providers = ["dep:nexura-openai", "dep:nexura-anthropic", "dep:nexura-gemini", "dep:nexura-ollama", "dep:nexura-cohere", "dep:nexura-bedrock"]
+
+[dependencies]
+nexura-core = { workspace = true }
+nexura-llm = { workspace = true }
+warpra = { workspace = true }
+warpra-prebuilt = { workspace = true }
+warpra-checkpoint-sqlite = { workspace = true }
+warpra-checkpoint-postgres = { workspace = true }
+nexura-mcp = { workspace = true }
+nexura-tools = { workspace = true }
+nexura-openai = { workspace = true, optional = true }
+nexura-anthropic = { workspace = true, optional = true }
+nexura-gemini = { workspace = true, optional = true }
+nexura-ollama = { workspace = true, optional = true }
+nexura-cohere = { workspace = true, optional = true }
+nexura-bedrock = { workspace = true, optional = true }
+axum = { workspace = true }
+tower = { workspace = true }
+tower-http = { workspace = true }
+http = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+async-stream = { workspace = true }
+bytes = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sqlx = { workspace = true }
+chrono = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+rand = { workspace = true }
+regex = { workspace = true }
+indexmap = { workspace = true }
+parking_lot = { workspace = true }
+url = { workspace = true }
+clap = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+# Explicit (the workspace entry lacks `v5`): uuid v5 for default assistant ids.
+uuid = { version = "1", features = ["v4", "v5", "v7", "serde"] }
+# Explicit: JSON field paths in 422 errors (already in the lock file through axum).
+serde_path_to_error = "0.1"
+# Explicit: flock() for the SQLite single-replica lock (already in the lock file).
+libc = "0.2"
+# Explicit: cron schedules (5-field expressions are normalised to this crate's syntax).
+cron = "0.17"
+# Explicit: IANA timezones of cron schedules.
+chrono-tz = "0.10"
+hmac = { workspace = true }
+
+[dev-dependencies]
+tower = { workspace = true, features = ["util"] }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["test-util"] }

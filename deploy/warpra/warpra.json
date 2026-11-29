@@ -1,0 +1,20 @@
+{
+  "graphs": {
+    "agent": {
+      "type": "react_agent",
+      "description": "General-purpose assistant (declarative ReAct agent)",
+      "model": "${{ env.AGENT_MODEL }}",
+      "model_settings": {"temperature": 0.2},
+      "prompt": "You are a helpful assistant. Answer concisely."
+    }
+  },
+  "checkpointer": {
+    "ttl": {"strategy": "delete", "default_ttl": 43200, "sweep_interval_minutes": 10, "sweep_limit": 1000}
+  },
+  "store": {
+    "ttl": {"refresh_on_read": true, "sweep_interval_minutes": 60}
+  },
+  "http": {
+    "cors": {"allow_origins": ["http://localhost:3000"]}
+  }
+}

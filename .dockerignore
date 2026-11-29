@@ -1,0 +1,12 @@
+# Keep the Docker build context small and free of secrets.
+target/
+**/target/
+.git/
+warpra/site/
+**/node_modules/
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+.env
+.env.*

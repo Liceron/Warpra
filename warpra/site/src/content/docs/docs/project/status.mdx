@@ -1,0 +1,44 @@
+---
+title: Status and roadmap
+description: What is done, what is verified, what is not yet supported, and what is planned.
+---
+
+Warpra is pre-alpha. The engine, the savers, the prebuilt agent and the server are implemented and tested. It has not had a release yet.
+
+## Verified
+
+- **Engine (`warpra`):** 200+ tests, covering retries, async execution, strict resume, time travel and the runtime. Checkpoints serialized with msgpack by Python clients are read from test fixtures.
+- **SQLite and Postgres savers:** `copy_thread`, `prune`, `delete_for_runs`, store `batch` and TTL. Against a live Postgres: 8/8 tests pass, and engine-level interrupt/resume and history/time travel match `InMemorySaver` at every checkpoint.
+- **Server (`warpra-server`):** 135 Rust tests. Tested with the official Python client: 58/58 suite tests and 22/22 client integration tests, on memory and Postgres. Docker Compose end to end with the Python client and `RemoteGraph`.
+
+None of this has run against a live LLM provider API. Tests use fake or mock models.
+
+## Not yet supported
+
+From the engine and savers:
+
+- Pickle checkpoints. These are refused by design.
+- A derive macro for state.
+- `DeltaChannel` and `DeltaChannel`-aware pruning.
+- Pre-v4 pending-sends handling in `prune`.
+- Time travel addressed through a subgraph's own `checkpoint_map` entry.
+- Durability taken from `configurable["__pregel_durability"]` in the engine (use `StreamOpts::durability`).
+- Subgraphs and `Send` fan-out have not been run under Postgres.
+
+From the prebuilt agent:
+
+- `wrap_tool_call` middleware, dynamic (callable) models, `state_schema` customisation, `HumanInterrupt` typed helpers.
+
+From the server:
+
+- The v3 thread protocol (`threads.stream`, `/commands`, `/stream/events`) and WebSockets. They answer 501.
+- The `events` and `lifecycle` stream modes. They answer 422.
+- Non-UUID thread and assistant ids.
+- Custom auth handlers and per-user resource isolation.
+- Graph caching.
+- A web UI. Warpra Studio is planned.
+
+## Planned
+
+- **Warpra Studio:** a graph view, threads, a state inspector, checkpoint time travel and interrupts. It will run as a web page that connects to your own Warpra server.
+- **Release packages:** publishing the crates to crates.io comes with the first release. Until then, use a path or git dependency (see [Getting started](/docs/getting-started/)).

@@ -1,0 +1,31 @@
+[package]
+name = "nexura-agents"
+description = "Agents, runner loop, tools, sessions, memory, guardrails, approvals, budgets, teams and handoffs."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nexura-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true, features = ["float_roundtrip"] }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+tokio-util = { workspace = true }
+futures = { workspace = true }
+hmac = { workspace = true }
+sha2 = { workspace = true }
+hex = { workspace = true }
+regex = { workspace = true }
+uuid = { workspace = true }
+parking_lot = { workspace = true }
+sqlx = { workspace = true }
+# Explicit (not in [workspace.dependencies]; both already in Cargo.lock): NFKC folding and Unicode
+# general categories for the stream guard's visible-length measure, like Python's `unicodedata`.
+unicode-normalization = "0.1"
+unicode-properties = "0.1"
+
+[dev-dependencies]
+nexura-macros = { workspace = true }
+tempfile = { workspace = true }

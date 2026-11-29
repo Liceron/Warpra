@@ -1,0 +1,22 @@
+[package]
+name = "nexura-openai"
+description = "OpenAI Chat Completions + Responses + Embeddings client, presets for the hand-written OpenAI-compatible providers, and a data-driven ProviderCatalog of 112 OpenAI-compatible providers (LiteLLM bulk)."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nexura-core = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+futures = { workspace = true }
+async-stream = { workspace = true }
+tracing = { workspace = true }
+base64 = { workspace = true }
+
+[dev-dependencies]
+tokio = { workspace = true }
+bytes = { workspace = true }

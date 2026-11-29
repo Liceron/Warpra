@@ -1,0 +1,23 @@
+# Rust
+/target/
+**/*.rs.bk
+
+# Website
+node_modules/
+warpra/site/dist/
+warpra/site/.astro/
+
+# Local data and secrets
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3
+.env
+.env.*
+!.env.example
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store

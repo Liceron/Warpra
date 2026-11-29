@@ -1,0 +1,27 @@
+[package]
+name = "nexura-gemini"
+description = "Google Gemini (AI Studio) and Vertex AI client: generateContent, streaming, function calling, embeddings, service-account auth."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+nexura-core = { workspace = true }
+nexura-openai = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+async-trait = { workspace = true }
+tokio = { workspace = true }
+futures = { workspace = true }
+async-stream = { workspace = true }
+bytes = { workspace = true }
+base64 = { workspace = true }
+sha2 = { workspace = true }
+rsa = { workspace = true }
+tracing = { workspace = true }
+
+[dev-dependencies]
+nexura-anthropic = { workspace = true }
+rand = { workspace = true }
+tempfile = { workspace = true }

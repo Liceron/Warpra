@@ -1,0 +1,244 @@
+/*
+ * Warpra docs theme. Palette "Indigo dye" (light, the default) with "Night loom" for dark mode;
+ * the home page (src/styles/home.css) uses the same values. Headings use Bricolage Grotesque.
+ */
+/* ---- dark: "Night loom" (Starlight's :root is the dark theme) ---------------------------------- */
+:root {
+	--sl-font: 'Geist Variable';
+	--sl-font-mono: 'Geist Mono Variable';
+	--display: 'Bricolage Grotesque Variable', 'Geist Variable', sans-serif;
+
+	--sl-color-white: #eceef3;
+	--sl-color-gray-1: #d6d9e2;
+	--sl-color-gray-2: #b2b8c6;
+	--sl-color-gray-3: #858da1;
+	--sl-color-gray-4: #555d70;
+	--sl-color-gray-5: #2c3240;
+	--sl-color-gray-6: #13161f;
+	--sl-color-gray-7: #0f121a;
+	--sl-color-black: #0b0d13;
+
+	--sl-color-accent-low: #3d1d16;
+	--sl-color-accent: #ff7a59;
+	--sl-color-accent-high: #ffc2b1;
+	--sl-color-text-accent: #ff7a59;
+	--sl-color-bg-accent: #ff7a59;
+	--sl-color-text-invert: #0b0d13;
+	--sl-color-bg-nav: #0b0d13;
+	--sl-color-bg-sidebar: #0b0d13;
+	--sl-color-bg-inline-code: #1a1e29;
+	--sl-color-hairline-light: #2c3240;
+	--sl-color-hairline: #242a37;
+	--sl-color-hairline-shade: #0b0d13;
+
+	--sl-color-green: #3ddc97;
+	--sl-color-orange: #f5a524;
+	--sl-color-red: #ff6369;
+	--sl-color-blue: #5ea2ff;
+}
+
+/* ---- light: "Indigo dye" (the default) ----------------------------------------------------------- */
+:root[data-theme='light'] {
+	--sl-color-white: #0f121a;
+	--sl-color-gray-1: #232834;
+	--sl-color-gray-2: #3c4252;
+	--sl-color-gray-3: #646b7e;
+	--sl-color-gray-4: #9aa0b0;
+	--sl-color-gray-5: #dfe1e9;
+	--sl-color-gray-6: #eff0f5;
+	--sl-color-gray-7: #f7f7fa;
+	--sl-color-black: #ffffff;
+
+	--sl-color-accent-low: #fbe9e5;
+	--sl-color-accent: #c2412d;
+	--sl-color-accent-high: #a33422;
+	--sl-color-text-accent: #c2412d;
+	--sl-color-bg-accent: #c2412d;
+	--sl-color-text-invert: #ffffff;
+	--sl-color-bg-nav: #f7f7fa;
+	--sl-color-bg-sidebar: #f7f7fa;
+	--sl-color-bg-inline-code: #f0f1f6;
+	--sl-color-hairline-light: #dfe1e9;
+	--sl-color-hairline: #e6e8ef;
+	--sl-color-hairline-shade: #cdd0da;
+
+	--sl-color-green: #0f8a4b;
+	--sl-color-orange: #b86e00;
+	--sl-color-red: #c42b2b;
+	--sl-color-blue: #2457c5;
+}
+
+/* ---- layout and type ------------------------------------------------------------------------ */
+:root {
+	--sl-content-width: 46rem;
+	--sl-text-h1: 2.75rem;
+	--sl-text-h2: 1.75rem;
+	--sl-text-h3: 1.3rem;
+	--sl-text-h4: 1.1rem;
+	--sl-nav-height: 3.75rem;
+}
+body {
+	-webkit-font-smoothing: antialiased;
+}
+
+/* header: text wordmark, quiet bar */
+header.header {
+	border-bottom: 1px solid var(--sl-color-hairline);
+	background: color-mix(in srgb, var(--sl-color-black) 92%, transparent);
+	backdrop-filter: blur(10px);
+}
+.site-title {
+	gap: 0.6rem;
+	color: var(--sl-color-white);
+	text-decoration: none;
+}
+.site-title .wm {
+	font-family: var(--display);
+	font-weight: 650;
+	font-size: 1.2rem;
+	letter-spacing: -0.02em;
+}
+.site-title .area {
+	font-weight: 450;
+	font-size: 0.95rem;
+	color: var(--sl-color-gray-3);
+	padding-left: 0.6rem;
+	border-left: 1px solid var(--sl-color-hairline-light);
+}
+
+/* sidebar: plain groups, active page marked by an indigo rule instead of a filled pill */
+.sidebar-pane {
+	background: var(--sl-color-black);
+	border-inline-end: 1px solid var(--sl-color-hairline);
+}
+nav.sidebar .group-label .large {
+	font-size: 0.95rem;
+	font-weight: 600;
+	color: var(--sl-color-white);
+}
+nav.sidebar a {
+	border-radius: 0;
+	border-inline-start: 2px solid transparent;
+	padding-inline-start: 0.85rem;
+	color: var(--sl-color-gray-2);
+	font-size: 0.925rem;
+}
+nav.sidebar a:hover {
+	color: var(--sl-color-white);
+}
+nav.sidebar a[aria-current='page'],
+nav.sidebar a[aria-current='page']:hover,
+nav.sidebar a[aria-current='page']:focus {
+	background: transparent;
+	color: var(--sl-color-text-accent);
+	border-inline-start-color: var(--sl-color-text-accent);
+	font-weight: 550;
+}
+nav.sidebar ul ul {
+	border-inline-start: 1px solid var(--sl-color-hairline);
+	margin-inline-start: 0.2rem;
+}
+nav.sidebar ul ul li {
+	border-inline-start: 0;
+}
+nav.sidebar ul ul a {
+	margin-inline-start: -1px;
+}
+
+/* page title and headings */
+.content-panel {
+	border-top: 0;
+}
+h1#_top {
+	font-family: var(--display);
+	font-weight: 650;
+	letter-spacing: -0.035em;
+	line-height: 1.05;
+}
+.sl-markdown-content h2 {
+	font-family: var(--display);
+}
+.sl-markdown-content :is(h2, h3, h4) {
+	font-weight: 620;
+	letter-spacing: -0.02em;
+	color: var(--sl-color-white);
+}
+.sl-markdown-content .sl-heading-wrapper.level-h2 {
+	margin-top: 3rem;
+	padding-top: 1.75rem;
+	border-top: 1px solid var(--sl-color-hairline);
+}
+.sl-markdown-content p,
+.sl-markdown-content li {
+	line-height: 1.7;
+}
+.sl-markdown-content a:not(.sl-link-button) {
+	text-underline-offset: 3px;
+	text-decoration-thickness: 1px;
+}
+.sl-markdown-content code:not(pre code) {
+	font-size: 0.86em;
+	border-radius: 5px;
+	padding: 0.1em 0.35em;
+	border: 1px solid var(--sl-color-hairline);
+}
+
+/* tables: sentence-case heads, hairlines only */
+.sl-markdown-content table {
+	display: table;
+	width: 100%;
+	border-collapse: collapse;
+	font-size: 0.925rem;
+}
+.sl-markdown-content :is(th, td) {
+	border: 0;
+	border-bottom: 1px solid var(--sl-color-hairline);
+	padding: 0.65rem 0.9rem 0.65rem 0;
+	background: transparent;
+}
+.sl-markdown-content th {
+	font-weight: 600;
+	color: var(--sl-color-white);
+	border-bottom-color: var(--sl-color-hairline-light);
+}
+.sl-markdown-content td {
+	font-variant-numeric: tabular-nums;
+	color: var(--sl-color-gray-2);
+}
+
+/* asides: a rule on the left, no tinted box */
+.starlight-aside {
+	border: 0;
+	border-inline-start: 3px solid var(--sl-color-asides-border);
+	border-radius: 0;
+	background: transparent;
+	padding: 0.25rem 0 0.25rem 1.1rem;
+}
+.starlight-aside__title {
+	font-size: 0.95rem;
+}
+
+/* buttons and pagination */
+.sl-link-button {
+	border-radius: 8px !important;
+}
+.pagination-links a {
+	border-radius: 10px;
+	box-shadow: none;
+	border-color: var(--sl-color-hairline);
+}
+.pagination-links a:hover {
+	border-color: var(--sl-color-text-accent);
+}
+
+/* footer credit (src/components/Footer.astro) */
+.w-credit {
+	margin-top: 2.5rem;
+	padding-top: 1rem;
+	border-top: 1px solid var(--sl-color-hairline);
+	font-size: var(--sl-text-xs);
+	color: var(--sl-color-gray-3);
+}
+.w-credit a {
+	color: inherit;
+}

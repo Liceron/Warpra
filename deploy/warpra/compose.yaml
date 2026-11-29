@@ -1,0 +1,60 @@
+# Warpra server with Postgres.
+#   cp .env.example .env   # set WARPRA_API_KEYS, POSTGRES_PASSWORD and the model / provider keys
+#   docker compose up -d --build
+# The API is then on http://127.0.0.1:8123 (send one of WARPRA_API_KEYS as `x-api-key`).
+# Ports are published on 127.0.0.1 only; put a TLS reverse proxy in front for public access.
+# The image is built from deploy/Dockerfile (debian-slim + curl + tini); the health check uses curl against /ok.
+name: warpra-server
+services:
+  warpra:
+    build:
+      context: ../..
+      dockerfile: deploy/Dockerfile
+      args: {PACKAGE: warpra-server, BIN: warpra-server}
+    image: liceron/warpra-server:${NEXURA_TAG:-latest}
+    command: ["serve"]
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      WARPRA_HOST: 0.0.0.0
+      WARPRA_PORT: "8000"
+      WARPRA_CONFIG: /app/config/warpra.json
+      WARPRA_LOG_FORMAT: json
+      WARPRA_API_KEYS: ${WARPRA_API_KEYS:?set at least one API key (>= 24 characters) in .env}
+      AGENT_MODEL: ${AGENT_MODEL:-fake:echo}
+      DATABASE_URI: postgres://nexura:${POSTGRES_PASSWORD:-nexura}@db:5432/warpra?sslmode=disable
+    volumes:
+      - ./warpra.json:/app/config/warpra.json:ro
+    ports: ["127.0.0.1:${WARPRA_HOST_PORT:-8123}:8000"]
+    depends_on:
+      db: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/ok"]
+      interval: 15s
+      timeout: 3s
+      retries: 5
+      start_period: 20s
+    # above WARPRA_SHUTDOWN_GRACE_SECONDS (default 30) so in-flight runs can drain on `docker stop`
+    stop_grace_period: 45s
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped
+  db:
+    # pgvector image so a `store.index` can use pgvector
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: nexura
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-nexura}
+      POSTGRES_DB: warpra
+    volumes: [graph-db:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U nexura -d warpra"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+      start_period: 10s
+    restart: unless-stopped
+volumes:
+  graph-db: {}

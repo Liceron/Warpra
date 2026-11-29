@@ -1,0 +1,238 @@
+---
+import '@fontsource-variable/geist';
+import '@fontsource-variable/geist-mono';
+import '@fontsource-variable/bricolage-grotesque';
+import '../styles/home.css';
+
+const repo = 'https://github.com/Liceron/warpra';
+const install = `cargo add --git ${repo} warpra`;
+
+const steps = [
+	{
+		title: 'Add the crate',
+		text: 'Rust and async, nothing else to install.',
+		code: `[dependencies]
+warpra = { git = "${repo}" }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }`,
+		cap: 'Until the first release, use a git or path dependency.',
+	},
+	{
+		title: 'Describe state and nodes',
+		text: 'Each key says how writes combine.',
+		code: `let mut g = StateGraph::new()
+    .last_value("topic")
+    .reducer_with_initial("log", reducers::append, json!([]));
+
+g.add_node_fn("draft", |s: Value, _ctx: NodeCtx| async move {
+    Ok::<Value, NodeError>(json!({"log": [format!("draft about {}", s["topic"])]}))
+})?;
+g.add_edge(START, "draft")?.add_edge("draft", END)?;`,
+		cap: 'Nodes are async functions that return only the keys they change.',
+	},
+	{
+		title: 'Save every step',
+		text: 'Memory while you build, SQLite or Postgres later.',
+		code: `let app = g.compile(
+    CompileOpts::new().checkpointer(Arc::new(InMemorySaver::new())),
+)?;
+
+// or a file that survives restarts
+let saver = Arc::new(SqliteSaver::from_path("checkpoints.db").await?);`,
+		cap: 'Each thread keeps its own history that you can read, replay or fork.',
+	},
+	{
+		title: 'Pause for a person',
+		text: 'Stop the run, ask, and continue.',
+		code: `// inside a node
+let verdict = ctx.interrupt(json!("approve?"))?;
+
+// later, on the same thread
+let cfg = RunConfig::thread("t1");
+app.invoke(Command::new().resume("yes"), cfg).await?;`,
+		cap: 'The pause can last seconds or days. The saved step waits for the answer.',
+	},
+	{
+		title: 'Serve it',
+		text: 'An HTTP API with threads, runs and streaming.',
+		code: `export WARPRA_API_KEYS=dev-key-0123456789abcdefghij
+cargo run   # your binary built on warpra-server, on 127.0.0.1:8000`,
+		cap: 'Clients create threads, start runs and stream events over HTTP. The official Python client works with it.',
+	},
+];
+
+const facts = [
+	['Every step saved', 'State is written after each step, per thread, so nothing is lost when a run stops or the process restarts.'],
+	['Pause and resume', 'Any node can hand a question to a person. The run continues from that exact point.'],
+	['Rewind and fork', 'Read the full history of a thread, go back to any step, change the state and try again.'],
+];
+
+// demo source, one entry per line: [html, node it belongs to]
+const src: Array<[string, string]> = [
+	['<span class="tk">let mut</span> g = StateGraph::new()', ''],
+	['    .last_value(<span class="ts">"order"</span>).last_value(<span class="ts">"decision"</span>);', ''],
+	['g.add_node_fn(<span class="ts">"check order"</span>, |s, _| <span class="tk">async move</span> {', 'check'],
+	['    Ok(json!({<span class="ts">"order"</span>: lookup(&amp;s).<span class="tk">await</span>?}))', 'check'],
+	['})?;', ''],
+	['g.add_node_fn(<span class="ts">"approve"</span>, |_, ctx| <span class="tk">async move</span> {', 'approve'],
+	['    <span class="tk">let</span> ok = ctx.interrupt(json!(<span class="ts">"refund?"</span>))?;', 'approve'],
+	['    Ok(json!({<span class="ts">"decision"</span>: ok}))', 'approve'],
+	['})?;', ''],
+	['g.add_node_fn(<span class="ts">"refund"</span>, |s, _| <span class="tk">async move</span> {', 'refund'],
+	['    Ok(json!({<span class="ts">"refunded"</span>: pay_back(&amp;s).<span class="tk">await</span>?}))', 'refund'],
+	['})?;', ''],
+	['<span class="tk">let</span> app = g.compile(opts.checkpointer(sqlite))?;', ''],
+];
+---
+
+<!doctype html>
+<html lang="en" data-product="warpra">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Warpra: agent logic that can pause, and never forgets</title>
+		<meta
+			name="description"
+			content="Warpra is an open-source Rust library and server for stateful agent graphs: every step saved, pause for a person, rewind, and serve over HTTP."
+		/>
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+		<script is:inline>
+			(() => {
+				const s = localStorage.getItem('starlight-theme');
+				const t = s === 'dark' || s === 'light' ? s : s === '' && matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+				document.documentElement.dataset.theme = t;
+			})();
+		</script>
+	</head>
+	<body>
+		<header class="top">
+			<div class="wrap">
+				<a class="wordmark" href="/">Warpra<i></i></a>
+				<nav aria-label="Main">
+					<a href="/docs/getting-started/">Docs</a>
+					<a href="#how">How it works</a>
+					<a href={repo}>GitHub</a>
+				</nav>
+				<span class="sp"></span>
+				<button class="theme-btn" id="theme" type="button" aria-label="Switch colour theme">Dark</button>
+				<a class="btn sm" href="/docs/getting-started/">Read the docs</a>
+			</div>
+		</header>
+
+		<main>
+			<section class="hero">
+				<canvas id="loom" aria-hidden="true"></canvas>
+				<div class="wrap">
+					<div>
+						<h1>Agent logic that can pause, and never forgets.</h1>
+						<p class="lede">
+							Write your agent as a graph in Rust. Every step is saved, so a run can wait for a person, pick up
+							exactly where it stopped, or rewind to any earlier step.
+						</p>
+						<div class="cta">
+							<a class="btn pri" href="/docs/getting-started/">Get started</a>
+							<a class="btn" href="#how">How it works</a>
+						</div>
+						<div class="install"><span id="install-cmd"><b>$</b> {install}</span><button type="button" id="copy">Copy</button></div>
+					</div>
+
+					<div class="window" aria-label="Interactive demo of a graph that pauses">
+						<div class="wbar">
+							<span class="mono" style="font-size:12px">refund.rs</span><span class="sp"></span>
+							<span class="demo-label" id="wst" aria-live="polite">demo</span>
+							<button class="run" id="wrun" type="button">Run</button>
+						</div>
+						<div class="stepper">
+							<pre class="code" id="code">{src.map(([html, n]) => <span class="ln" data-n={n} set:html={html} />)}</pre>
+							<div class="side">
+								<div class="graph">
+									<svg viewBox="0 0 300 210" role="img" aria-label="START, check order, approve, refund, END">
+										<path class="ge" id="e0" d="M150 20 V40"></path>
+										<path class="ge" id="e1" d="M150 70 V92"></path>
+										<path class="ge" id="e2" d="M150 122 V144"></path>
+										<path class="ge" id="e3" d="M150 174 V192"></path>
+										<text class="term" x="150" y="14" text-anchor="middle">START</text>
+										<g class="gn" id="n-check"><rect x="85" y="40" width="130" height="30" rx="9"></rect><text x="150" y="60" text-anchor="middle">check order</text></g>
+										<g class="gn" id="n-approve"><rect x="85" y="92" width="130" height="30" rx="9"></rect><text x="150" y="112" text-anchor="middle">approve</text></g>
+										<g class="gn" id="n-refund"><rect x="85" y="144" width="130" height="30" rx="9"></rect><text x="150" y="164" text-anchor="middle">refund</text></g>
+										<text class="term" x="150" y="205" text-anchor="middle">END</text>
+									</svg>
+								</div>
+								<div class="state" id="state"></div>
+								<div class="ask" id="ask">
+									Paused and saved. Refund $129 for order 4471?
+									<div class="r"><button class="y" id="yes" type="button">Approve</button><button id="no" type="button">Reject</button></div>
+								</div>
+							</div>
+						</div>
+						<div class="timeline" id="tl"></div>
+					</div>
+				</div>
+			</section>
+
+			<section class="block" id="how">
+				<div class="wrap">
+					<h2>How you use it</h2>
+					<p class="sub">Five short steps from an empty project to a graph you can serve.</p>
+					<div class="how">
+						<ol role="tablist" aria-label="Steps">
+							{
+								steps.map((s, i) => (
+									<li>
+										<button type="button" role="tab" data-step={i} aria-selected={i === 0 ? 'true' : 'false'}>
+											<span class="n">{i + 1}</span>
+											<span>
+												<b>{s.title}</b>
+												<span class="t">{s.text}</span>
+											</span>
+										</button>
+										<template id={`step-${i}`} data-code={s.code} data-cap={s.cap} />
+									</li>
+								))
+							}
+						</ol>
+						<div class="panel" role="tabpanel">
+							<pre id="panel-code">{steps[0].code}</pre>
+							<div class="cap" id="panel-cap">{steps[0].cap}</div>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section class="block">
+				<div class="wrap">
+					<h2>Built for runs that take their time.</h2>
+					<div class="facts">
+						{
+							facts.map(([b, p]) => (
+								<div>
+									<b>{b}</b>
+									<p>{p}</p>
+								</div>
+							))
+						}
+					</div>
+					<div class="closing">
+						<p>Write your first graph in a few minutes.</p>
+						<a class="btn pri" href="/docs/getting-started/">Read the quickstart</a>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<footer class="foot">
+			<div class="wrap">
+				<span>Warpra is open source under Apache-2.0. Made by Liceron.</span>
+				<span class="sp"></span>
+				<a href="/docs/getting-started/">Docs</a>
+				<a href={repo}>GitHub</a>
+				<a href="https://weftra.liceron.in">Weftra, for visual agent flows</a>
+			</div>
+		</footer>
+
+		<script>
+			import '../scripts/home.js';
+			import '../scripts/demo.js';
+		</script>
+	</body>
+</html>

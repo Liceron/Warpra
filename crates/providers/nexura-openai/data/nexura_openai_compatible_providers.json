@@ -1,0 +1,954 @@
+{
+  "$overlays": {
+    "sail": {
+      "extra_supported_params": [
+        "user"
+      ],
+      "notes": "JSON row from LiteLLM completed with the parameter rules of its SailChatConfig (service_tier/metadata rewrites not modelled).",
+      "unsupported_params": [
+        "stop",
+        "seed",
+        "frequency_penalty",
+        "presence_penalty",
+        "logit_bias",
+        "logprobs",
+        "top_logprobs"
+      ]
+    },
+    "sarvam": {
+      "notes": "LiteLLM sends Bearer auth to https://api.sarvam.ai/v2 (v1 for sarvam-105b models). The nexura-openai Preset::Sarvam uses the api-subscription-key header on /v1 instead. Levels follow the model-price map row of the sarvam-105b series.",
+      "reasoning_effort_levels": [
+        "low",
+        "medium",
+        "high"
+      ]
+    }
+  },
+  "ai21": {
+    "aliases": [
+      "ai21_chat"
+    ],
+    "api_base_env": "AI21_API_BASE",
+    "api_key_env": "AI21_API_KEY",
+    "base_class": "openai_like",
+    "base_url": "https://api.ai21.com/studio/v1",
+    "supported_params": [
+      "tools",
+      "response_format",
+      "max_tokens",
+      "max_completion_tokens",
+      "temperature",
+      "stop",
+      "n",
+      "stream",
+      "seed",
+      "tool_choice"
+    ]
+  },
+  "aiml": {
+    "api_base_env": "AIML_API_BASE",
+    "api_key_env": "AIML_API_KEY",
+    "base_url": "https://api.aimlapi.com/v1"
+  },
+  "amazon_nova": {
+    "api_base_env": "AMAZON_NOVA_API_BASE",
+    "api_key_env": "AMAZON_NOVA_API_KEY",
+    "base_class": "openai_like",
+    "base_url": "https://api.nova.amazon.com/v1",
+    "supported_params": [
+      "top_p",
+      "temperature",
+      "max_tokens",
+      "max_completion_tokens",
+      "stop",
+      "stream",
+      "stream_options",
+      "tools",
+      "tool_choice",
+      "reasoning_effort"
+    ]
+  },
+  "anyscale": {
+    "api_base_env": "ANYSCALE_API_BASE",
+    "api_key_env": "ANYSCALE_API_KEY",
+    "base_url": "https://api.endpoints.anyscale.com/v1",
+    "notes": "Resolver-only provider in LiteLLM; the service is retired."
+  },
+  "azure_ai": {
+    "api_base_env": "AZURE_AI_API_BASE",
+    "api_key_env": "AZURE_AI_API_KEY",
+    "api_version_env": [
+      "AZURE_AI_API_VERSION",
+      "AZURE_API_VERSION"
+    ],
+    "auth": "azure_ai",
+    "base_required": true,
+    "embeddings": true,
+    "notes": "api-key header on *.openai.azure.com and *.services.ai.azure.com hosts (outside Foundry project roots), Bearer elsewhere. Entra token auth, Claude/Cohere routes, image embeddings and rerank are not implemented.",
+    "special_handling": {
+      "convert_text_content_list_to_string_no_separator": true
+    },
+    "url_style": "azure_ai"
+  },
+  "baseten": {
+    "api_base_env": "BASETEN_API_BASE",
+    "api_key_env": "BASETEN_API_KEY",
+    "base_url": "https://inference.baseten.co/v1",
+    "model_id_base": {
+      "len": 8,
+      "template": "https://model-{model}.api.baseten.co/environments/production/sync/v1"
+    },
+    "notes": "A model id of exactly 8 alphanumeric characters is a dedicated deployment and selects the per-deployment base. In LiteLLM this beats BASETEN_API_BASE; here the env var wins.",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    },
+    "supported_params": [
+      "max_tokens",
+      "max_completion_tokens",
+      "reasoning_effort",
+      "response_format",
+      "seed",
+      "stop",
+      "stream",
+      "temperature",
+      "top_p",
+      "tool_choice",
+      "tools",
+      "user",
+      "presence_penalty",
+      "frequency_penalty",
+      "stream_options"
+    ]
+  },
+  "bigmodel": {
+    "api_base_env": "BIGMODEL_API_BASE",
+    "api_key_env": "BIGMODEL_API_KEY",
+    "base_url": "https://open.bigmodel.cn",
+    "default_path": "/api/paas/v4",
+    "notes": "Coding-plan path variants and thinking rewrites are not modelled.",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    },
+    "supported_params": [
+      "max_tokens",
+      "max_completion_tokens",
+      "response_format",
+      "stream",
+      "stream_options",
+      "temperature",
+      "top_p",
+      "stop",
+      "tools",
+      "tool_choice",
+      "reasoning_effort"
+    ]
+  },
+  "cerebras": {
+    "api_base_env": "CEREBRAS_API_BASE",
+    "api_key_env": "CEREBRAS_API_KEY",
+    "base_url": "https://api.cerebras.ai/v1",
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base).",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    },
+    "supported_params": [
+      "max_tokens",
+      "max_completion_tokens",
+      "response_format",
+      "seed",
+      "stop",
+      "stream",
+      "temperature",
+      "top_p",
+      "tool_choice",
+      "tools",
+      "user",
+      "max_retries",
+      "extra_headers",
+      "reasoning_effort"
+    ]
+  },
+  "clarifai": {
+    "api_key_env": "CLARIFAI_API_KEY",
+    "api_key_required": false,
+    "base_url": "https://api.clarifai.com/v2/ext/openai/v1",
+    "supported_params": [
+      "max_tokens",
+      "max_completion_tokens",
+      "response_format",
+      "stream",
+      "temperature",
+      "top_p",
+      "tool_choice",
+      "tools",
+      "presence_penalty",
+      "frequency_penalty",
+      "stream_options"
+    ]
+  },
+  "clf_ai_gateway": {
+    "api_base_env": "CLF_AI_GATEWAY_API_BASE",
+    "api_key_env": "CLF_AI_GATEWAY_API_KEY",
+    "base_url": "https://api.clfaigateway.dev/v1"
+  },
+  "cloudflare": {
+    "api_key_env": "CLOUDFLARE_API_KEY",
+    "base_suffix_rewrites": {
+      "/ai/run": "/ai/v1"
+    },
+    "base_url_template": "https://api.cloudflare.com/client/v4/accounts/{CLOUDFLARE_ACCOUNT_ID}/ai/v1",
+    "embeddings": true,
+    "notes": "Base is built from CLOUDFLARE_ACCOUNT_ID. Embeddings per https://developers.cloudflare.com/workers-ai/configuration/open-ai-compatibility/ (not in the LiteLLM source)."
+  },
+  "codestral": {
+    "api_base_env": "CODESTRAL_API_BASE",
+    "api_key_env": "CODESTRAL_API_KEY",
+    "base_url": "https://codestral.mistral.ai/v1",
+    "notes": "Chat route only; the FIM /fim/completions route is not implemented.",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens",
+      "seed": "random_seed"
+    },
+    "supported_params": [
+      "stream",
+      "temperature",
+      "top_p",
+      "max_tokens",
+      "max_completion_tokens",
+      "tools",
+      "tool_choice",
+      "seed",
+      "stop",
+      "response_format",
+      "parallel_tool_calls",
+      "reasoning_effort",
+      "prompt_cache_key"
+    ]
+  },
+  "cometapi": {
+    "api_base_env": [
+      "COMETAPI_BASE_URL",
+      "COMETAPI_API_BASE"
+    ],
+    "api_key_env": [
+      "COMETAPI_KEY",
+      "COMETAPI_API_KEY"
+    ],
+    "base_url": "https://api.cometapi.com/v1",
+    "embeddings": true,
+    "notes": "Env order follows the source (the spec lists the reverse)."
+  },
+  "compactifai": {
+    "api_key_env": "COMPACTIFAI_API_KEY",
+    "api_key_required": false,
+    "base_url": "https://api.compactif.ai/v1"
+  },
+  "dashscope": {
+    "api_base_env": "DASHSCOPE_API_BASE",
+    "api_key_env": "DASHSCOPE_API_KEY",
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "embeddings": true
+  },
+  "databricks": {
+    "api_base_env": [
+      "DATABRICKS_API_BASE",
+      "DATABRICKS_HOST"
+    ],
+    "api_key_env": "DATABRICKS_API_KEY",
+    "base_required": true,
+    "default_path": "/serving-endpoints",
+    "dotted_model_rewrite": {
+      "from_suffix": "/serving-endpoints",
+      "min_dots": 2,
+      "to_suffix": "/ai-gateway/mlflow/v1"
+    },
+    "embeddings": true,
+    "notes": "DATABRICKS_API_BASE is used as given (it already includes /serving-endpoints, LiteLLM does not append it). A base without a path (DATABRICKS_HOST style) gets /serving-endpoints, inferred from the SDK behaviour. Models with two or more dots use the AI gateway base. OAuth M2M, Claude native messages and the quirks for tool/prefill messages are not implemented.",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    },
+    "supported_params": [
+      "stream",
+      "stop",
+      "temperature",
+      "top_p",
+      "max_tokens",
+      "max_completion_tokens",
+      "n",
+      "response_format",
+      "tools",
+      "tool_choice",
+      "reasoning_effort",
+      "service_tier"
+    ],
+    "user_agent": "nexura/{version}"
+  },
+  "datarobot": {
+    "api_base_env": "DATAROBOT_ENDPOINT",
+    "api_key_env": "DATAROBOT_API_TOKEN",
+    "base_class": "openai_like",
+    "base_url": "https://app.datarobot.com",
+    "default_api_key": "fake-api-key",
+    "default_path": "/api/v2/genai/llmgw/chat/completions/",
+    "notes": "A bare host gets the LLM gateway path; a base that already has a path is used verbatim (LiteLLM additionally rewrites /api/v2 bases).",
+    "url_style": "verbatim"
+  },
+  "deepinfra": {
+    "api_base_env": "DEEPINFRA_API_BASE",
+    "api_key_env": "DEEPINFRA_API_KEY",
+    "base_url": "https://api.deepinfra.com/v1/openai",
+    "images": true,
+    "speech": true,
+    "transcription": true,
+    "notes": "Not modelled: temperature 0 rewrite on Mistral-7B-Instruct-v0.1, tool_choice restricted to auto/none, tool message flattening.",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    },
+    "supported_params": [
+      "stream",
+      "frequency_penalty",
+      "function_call",
+      "functions",
+      "logit_bias",
+      "max_tokens",
+      "max_completion_tokens",
+      "n",
+      "presence_penalty",
+      "stop",
+      "temperature",
+      "top_p",
+      "response_format",
+      "tools",
+      "tool_choice",
+      "reasoning_effort"
+    ]
+  },
+  "deepseek": {
+    "api_base_env": "DEEPSEEK_API_BASE",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "base_url": "https://api.deepseek.com/beta",
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base). LiteLLM defaults to /beta (the Preset uses /v1)."
+  },
+  "docker_model_runner": {
+    "api_base_env": "DOCKER_MODEL_RUNNER_API_BASE",
+    "api_key_env": "DOCKER_MODEL_RUNNER_API_KEY",
+    "base_url": "http://localhost:22088/engines/llama.cpp",
+    "chat_path": "v1/chat/completions",
+    "default_api_key": "dummy-key",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    },
+    "special_handling": {
+      "convert_content_list_to_string": true
+    }
+  },
+  "empower": {
+    "api_base_env": "EMPOWER_API_BASE",
+    "api_key_env": "EMPOWER_API_KEY",
+    "base_class": "openai_like",
+    "base_url": "https://app.empower.dev/api/v1"
+  },
+  "featherless_ai": {
+    "api_base_env": [
+      "FEATHERLESS_AI_API_BASE",
+      "FEATHERLESS_API_BASE"
+    ],
+    "api_key_env": [
+      "FEATHERLESS_AI_API_KEY",
+      "FEATHERLESS_API_KEY"
+    ],
+    "base_url": "https://api.featherless.ai/v1",
+    "notes": "Tools are unsupported; tool_choice handling is not modelled beyond that.",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    },
+    "supported_params": [
+      "stream",
+      "frequency_penalty",
+      "function_call",
+      "functions",
+      "logit_bias",
+      "max_tokens",
+      "max_completion_tokens",
+      "n",
+      "presence_penalty",
+      "stop",
+      "temperature",
+      "top_p"
+    ]
+  },
+  "fireworks_ai": {
+    "api_base_env": "FIREWORKS_API_BASE",
+    "api_key_env": [
+      "FIREWORKS_API_KEY",
+      "FIREWORKS_AI_API_KEY",
+      "FIREWORKSAI_API_KEY",
+      "FIREWORKS_AI_TOKEN"
+    ],
+    "base_url": "https://api.fireworks.ai/inference/v1",
+    "embedding_unsupported_params": [
+      "dimensions"
+    ],
+    "embeddings": true,
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base). dimensions is only accepted by nomic-ai embedding models; use drop_params for others."
+  },
+  "friendliai": {
+    "api_base_env": "FRIENDLI_API_BASE",
+    "api_key_env": [
+      "FRIENDLIAI_API_KEY",
+      "FRIENDLI_TOKEN"
+    ],
+    "base_class": "openai_like",
+    "base_url": "https://api.friendli.ai/serverless/v1"
+  },
+  "galadriel": {
+    "api_base_env": "GALADRIEL_API_BASE",
+    "api_key_env": "GALADRIEL_API_KEY",
+    "base_class": "openai_like",
+    "base_url": "https://api.galadriel.com/v1"
+  },
+  "github": {
+    "api_base_env": "GITHUB_API_BASE",
+    "api_key_env": "GITHUB_API_KEY",
+    "base_class": "openai_like",
+    "base_url": "https://models.inference.ai.azure.com"
+  },
+  "gradient_ai": {
+    "api_base_env": "GRADIENT_AI_AGENT_ENDPOINT",
+    "api_key_env": "GRADIENT_AI_API_KEY",
+    "base_url": "https://inference.do-ai.run",
+    "chat_path": "v1/chat/completions",
+    "custom_base_chat_path": "api/v1/chat/completions",
+    "notes": "Serverless inference uses /v1/chat/completions; an agent endpoint (GRADIENT_AI_AGENT_ENDPOINT or explicit base) uses /api/v1/chat/completions. Agent-only parameters (kb_filters, ...) can be sent through extra.",
+    "supported_params": [
+      "frequency_penalty",
+      "max_tokens",
+      "max_completion_tokens",
+      "presence_penalty",
+      "stop",
+      "stream",
+      "stream_options",
+      "temperature",
+      "top_p"
+    ]
+  },
+  "groq": {
+    "api_base_env": "GROQ_API_BASE",
+    "api_key_env": "GROQ_API_KEY",
+    "base_class": "openai_like",
+    "base_url": "https://api.groq.com/openai/v1",
+    "speech": true,
+    "transcription": true,
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base). web_search_options is kept by LiteLLM only for compound/web-search models.",
+    "unsupported_params": [
+      "web_search_options"
+    ]
+  },
+  "heroku": {
+    "api_base_env": "HEROKU_API_BASE",
+    "api_key_env": "HEROKU_API_KEY",
+    "base_required": true,
+    "chat_path": "v1/chat/completions",
+    "special_handling": {
+      "convert_content_list_to_string": true
+    }
+  },
+  "hosted_vllm": {
+    "api_base_env": "HOSTED_VLLM_API_BASE",
+    "api_key_env": "HOSTED_VLLM_API_KEY",
+    "base_required": true,
+    "default_api_key": "fake-api-key",
+    "embeddings": true,
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base).",
+    "omit_default_api_key": true
+  },
+  "huggingface": {
+    "api_base_env": [
+      "HF_API_BASE",
+      "HUGGINGFACE_API_BASE"
+    ],
+    "api_key_env": "HUGGINGFACE_API_KEY",
+    "base_url": "https://router.huggingface.co/v1",
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base). Chat only; embeddings use a different route."
+  },
+  "hyperbolic": {
+    "api_base_env": "HYPERBOLIC_API_BASE",
+    "api_key_env": "HYPERBOLIC_API_KEY",
+    "base_class": "openai_like",
+    "base_url": "https://api.hyperbolic.xyz/v1",
+    "supported_params": [
+      "stream",
+      "temperature",
+      "top_p",
+      "max_tokens",
+      "frequency_penalty",
+      "presence_penalty",
+      "stop",
+      "n",
+      "tools",
+      "tool_choice",
+      "response_format",
+      "seed",
+      "user"
+    ]
+  },
+  "inception": {
+    "api_base_env": "INCEPTION_API_BASE",
+    "api_key_env": "INCEPTION_API_KEY",
+    "base_class": "openai_like",
+    "base_url": "https://api.inceptionlabs.ai/v1",
+    "env_key_requires_default_base": true,
+    "supported_params": [
+      "max_tokens",
+      "max_completion_tokens",
+      "temperature",
+      "stop",
+      "tools",
+      "tool_choice",
+      "stream",
+      "stream_options",
+      "response_format",
+      "reasoning_effort"
+    ]
+  },
+  "lambda_ai": {
+    "api_base_env": "LAMBDA_API_BASE",
+    "api_key_env": "LAMBDA_API_KEY",
+    "base_class": "openai_like",
+    "base_url": "https://api.lambda.ai/v1"
+  },
+  "lemonade": {
+    "api_base_env": "LEMONADE_API_BASE",
+    "api_key_env": "LEMONADE_API_KEY",
+    "base_class": "openai_like",
+    "base_url": "http://localhost:8000/api/v1",
+    "default_api_key": "lemonade",
+    "env_key_requires_default_base": true
+  },
+  "litellm_proxy": {
+    "api_base_env": "LITELLM_PROXY_API_BASE",
+    "api_key_env": "LITELLM_PROXY_API_KEY",
+    "api_key_required": false,
+    "base_required": true,
+    "embeddings": true,
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base)."
+  },
+  "llamafile": {
+    "api_base_env": "LLAMAFILE_API_BASE",
+    "api_key_env": "LLAMAFILE_API_KEY",
+    "base_url": "http://127.0.0.1:8080/v1",
+    "default_api_key": "fake-api-key",
+    "embedding_unsupported_params": [
+      "dimensions"
+    ],
+    "embeddings": true
+  },
+  "lm_studio": {
+    "api_base_env": "LM_STUDIO_API_BASE",
+    "api_key_env": "LM_STUDIO_API_KEY",
+    "base_required": true,
+    "default_api_key": "fake-api-key",
+    "embedding_unsupported_params": [
+      "dimensions"
+    ],
+    "embeddings": true,
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base)."
+  },
+  "maritalk": {
+    "api_base_env": "MARITALK_API_BASE",
+    "api_key_env": "MARITALK_API_KEY",
+    "base_url": "https://chat.maritaca.ai/api",
+    "notes": "Chat path (/chat/completions under the base) not confirmed against the vendor docs.",
+    "supported_params": [
+      "frequency_penalty",
+      "presence_penalty",
+      "top_p",
+      "temperature",
+      "max_tokens",
+      "n",
+      "stop",
+      "stream",
+      "stream_options",
+      "tools",
+      "tool_choice"
+    ]
+  },
+  "meta_llama": {
+    "api_base_env": "LLAMA_API_BASE",
+    "api_key_env": "LLAMA_API_KEY",
+    "base_url": "https://api.llama.com/compat/v1",
+    "notes": "LiteLLM drops response_format unless its type is json_schema; not modelled."
+  },
+  "minimax": {
+    "api_base_env": "MINIMAX_API_BASE",
+    "api_key_env": "MINIMAX_API_KEY",
+    "base_url": "https://api.minimax.io/v1"
+  },
+  "mistral": {
+    "api_base_env": "MISTRAL_API_BASE",
+    "api_key_env": "MISTRAL_API_KEY",
+    "base_url": "https://api.mistral.ai/v1",
+    "embeddings": true,
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base). LiteLLM keeps the host without /v1 and adds it; here the base includes /v1.",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens",
+      "seed": "random_seed"
+    },
+    "supported_params": [
+      "stream",
+      "temperature",
+      "top_p",
+      "max_tokens",
+      "max_completion_tokens",
+      "tools",
+      "tool_choice",
+      "seed",
+      "stop",
+      "response_format",
+      "parallel_tool_calls",
+      "reasoning_effort",
+      "prompt_cache_key"
+    ]
+  },
+  "modelscope": {
+    "api_base_env": "MODELSCOPE_API_BASE",
+    "api_key_env": "MODELSCOPE_API_KEY",
+    "base_url": "https://api-inference.modelscope.cn/v1",
+    "special_handling": {
+      "convert_text_content_list_to_string_no_separator": true
+    }
+  },
+  "moonshot": {
+    "api_base_env": "MOONSHOT_API_BASE",
+    "api_key_env": "MOONSHOT_API_KEY",
+    "base_url": "https://api.moonshot.ai/v1",
+    "constraints": {
+      "temperature_max": 1.0,
+      "temperature_min_with_n_gt_1": 0.3
+    },
+    "notes": "Not modelled: tool_choice=required emulation, reasoning-model temperature drop, kimi-thinking-preview restrictions.",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    },
+    "special_handling": {
+      "convert_text_content_list_to_string": true
+    },
+    "unsupported_params": [
+      "functions"
+    ]
+  },
+  "morph": {
+    "api_base_env": "MORPH_API_BASE",
+    "api_key_env": "MORPH_API_KEY",
+    "base_class": "openai_like",
+    "base_url": "https://api.morphllm.com/v1",
+    "model_supported_params": {
+      "morph-v3-fast": [
+        "stream"
+      ],
+      "morph-v3-large": [
+        "stream"
+      ]
+    },
+    "supported_params": [
+      "stream",
+      "stream_options",
+      "temperature",
+      "top_p",
+      "frequency_penalty",
+      "presence_penalty",
+      "stop",
+      "seed",
+      "max_tokens",
+      "max_completion_tokens",
+      "logit_bias",
+      "logprobs",
+      "top_logprobs",
+      "tools",
+      "tool_choice",
+      "parallel_tool_calls",
+      "response_format",
+      "reasoning_effort",
+      "prompt_cache_key"
+    ]
+  },
+  "nadir": {
+    "api_base_env": "NADIR_API_BASE",
+    "api_key_env": "NADIR_API_KEY",
+    "base_url": "https://api.getnadir.com/v1",
+    "env_key_requires_default_base": true,
+    "supported_params": [
+      "frequency_penalty",
+      "max_tokens",
+      "presence_penalty",
+      "response_format",
+      "stream",
+      "temperature",
+      "top_p"
+    ]
+  },
+  "nebius": {
+    "api_base_env": "NEBIUS_API_BASE",
+    "api_key_env": "NEBIUS_API_KEY",
+    "base_url": "https://api.studio.nebius.ai/v1",
+    "embeddings": true,
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    }
+  },
+  "novita": {
+    "api_base_env": "NOVITA_API_BASE",
+    "api_key_env": "NOVITA_API_KEY",
+    "base_url": "https://api.novita.ai/v3/openai",
+    "headers": {
+      "X-Novita-Source": "nexura"
+    },
+    "notes": "LiteLLM sends X-Novita-Source: litellm; this port identifies itself as nexura. A caller-supplied header wins."
+  },
+  "nscale": {
+    "api_base_env": "NSCALE_API_BASE",
+    "api_key_env": "NSCALE_API_KEY",
+    "base_url": "https://inference.api.nscale.com/v1",
+    "supported_params": [
+      "max_tokens",
+      "n",
+      "temperature",
+      "top_p",
+      "stream",
+      "logprobs",
+      "top_logprobs",
+      "frequency_penalty",
+      "presence_penalty",
+      "response_format",
+      "stop",
+      "logit_bias"
+    ]
+  },
+  "nvidia_nim": {
+    "api_base_env": "NVIDIA_NIM_API_BASE",
+    "api_key_env": "NVIDIA_NIM_API_KEY",
+    "base_url": "https://integrate.api.nvidia.com/v1",
+    "embeddings": true,
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base). Per-model allow-lists (gemma-2, nemotron) are not modelled."
+  },
+  "openai_like": {
+    "api_base_env": "OPENAI_LIKE_API_BASE",
+    "api_key_env": "OPENAI_LIKE_API_KEY",
+    "api_key_required": false,
+    "base_required": true,
+    "embeddings": true,
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base)."
+  },
+  "openrouter": {
+    "api_base_env": "OPENROUTER_API_BASE",
+    "api_key_env": [
+      "OPENROUTER_API_KEY",
+      "OR_API_KEY"
+    ],
+    "base_url": "https://openrouter.ai/api/v1",
+    "embeddings": true,
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base). HTTP-Referer / X-Title attribution headers are not set automatically."
+  },
+  "ovhcloud": {
+    "api_key_env": "OVHCLOUD_API_KEY",
+    "base_url": "https://oai.endpoints.kepler.ai.cloud.ovh.net/v1",
+    "embedding_unsupported_params": [
+      "dimensions"
+    ],
+    "embeddings": true
+  },
+  "perplexity": {
+    "api_base_env": "PERPLEXITY_API_BASE",
+    "api_key_env": [
+      "PERPLEXITYAI_API_KEY",
+      "PERPLEXITY_API_KEY"
+    ],
+    "base_url": "https://api.perplexity.ai",
+    "embeddings": true,
+    "embeddings_path": "v1/embeddings",
+    "headers": {
+      "X-Pplx-Integration": "nexura"
+    },
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base)."
+  },
+  "qwen_ai_platform": {
+    "api_base_env": "QWEN_AI_PLATFORM_API_BASE",
+    "api_key_env": [
+      "QWEN_AI_PLATFORM_API_KEY",
+      "DASHSCOPE_API_KEY"
+    ],
+    "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    "embeddings": true
+  },
+  "qwencloud": {
+    "api_base_env": "QWENCLOUD_API_BASE",
+    "api_key_env": [
+      "QWENCLOUD_API_KEY",
+      "DASHSCOPE_API_KEY"
+    ],
+    "base_url": "https://dashscope-intl.aliyuncs.com/compatible-mode/v1",
+    "embeddings": true
+  },
+  "sambanova": {
+    "api_base_env": "SAMBANOVA_API_BASE",
+    "api_key_env": "SAMBANOVA_API_KEY",
+    "base_url": "https://api.sambanova.ai/v1",
+    "embedding_unsupported_params": [
+      "dimensions"
+    ],
+    "embeddings": true,
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    },
+    "special_handling": {
+      "convert_content_list_to_string": true
+    },
+    "supported_params": [
+      "max_completion_tokens",
+      "max_tokens",
+      "response_format",
+      "stop",
+      "stream",
+      "stream_options",
+      "temperature",
+      "top_p",
+      "tools",
+      "tool_choice",
+      "parallel_tool_calls"
+    ]
+  },
+  "snowflake": {
+    "api_key_env": "SNOWFLAKE_JWT",
+    "auth": "snowflake",
+    "base_url_template": "https://{SNOWFLAKE_ACCOUNT_ID}.snowflakecomputing.com/api/v2",
+    "chat_path": "cortex/v1/chat/completions",
+    "notes": "Claude models use the Anthropic messages route in LiteLLM; that route and Cortex embeddings (inference:embed) are not implemented. Key prefix pat/ selects the programmatic access token type.",
+    "supported_params": [
+      "temperature",
+      "max_tokens",
+      "max_completion_tokens",
+      "top_p",
+      "stream",
+      "response_format",
+      "tools",
+      "tool_choice"
+    ]
+  },
+  "tencent": {
+    "api_base_env": "TENCENT_API_BASE",
+    "api_key_env": "TENCENT_API_KEY",
+    "base_url": "https://tokenhub-intl.tencentcloudmaas.com/v1"
+  },
+  "together_ai": {
+    "api_base_env": "TOGETHER_AI_API_BASE",
+    "api_key_env": [
+      "TOGETHER_API_KEY",
+      "TOGETHERAI_API_KEY",
+      "TOGETHER_AI_API_KEY",
+      "TOGETHER_AI_TOKEN"
+    ],
+    "base_url": "https://api.together.ai/v1",
+    "images": true,
+    "embeddings": true,
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base)."
+  },
+  "v0": {
+    "api_base_env": "V0_API_BASE",
+    "api_key_env": "V0_API_KEY",
+    "base_class": "openai_like",
+    "base_url": "https://api.v0.dev/v1",
+    "supported_params": [
+      "stream",
+      "tools",
+      "tool_choice"
+    ]
+  },
+  "vercel_ai_gateway": {
+    "api_base_env": "VERCEL_AI_GATEWAY_API_BASE",
+    "api_key_env": [
+      "VERCEL_AI_GATEWAY_API_KEY",
+      "VERCEL_OIDC_TOKEN"
+    ],
+    "base_url": "https://ai-gateway.vercel.sh/v1",
+    "embeddings": true
+  },
+  "volcengine": {
+    "api_base_env": [
+      "VOLCENGINE_API_BASE",
+      "ARK_API_BASE"
+    ],
+    "api_key_env": [
+      "VOLCENGINE_API_KEY",
+      "ARK_API_KEY"
+    ],
+    "base_class": "openai_like",
+    "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+    "embedding_unsupported_params": [
+      "dimensions"
+    ],
+    "embeddings": true,
+    "notes": "Key and base env order differ between LiteLLM's resolver (VOLCENGINE_*) and its transformation files (ARK_* first); the resolver order is used.",
+    "supported_params": [
+      "frequency_penalty",
+      "logit_bias",
+      "logprobs",
+      "top_logprobs",
+      "max_completion_tokens",
+      "max_tokens",
+      "n",
+      "presence_penalty",
+      "seed",
+      "stop",
+      "stream",
+      "stream_options",
+      "temperature",
+      "top_p",
+      "tools",
+      "tool_choice",
+      "function_call",
+      "functions"
+    ]
+  },
+  "wandb": {
+    "api_base_env": "WANDB_API_BASE",
+    "api_key_env": "WANDB_API_KEY",
+    "base_url": "https://api.inference.wandb.ai/v1",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    }
+  },
+  "xai": {
+    "api_base_env": "XAI_API_BASE",
+    "api_key_env": "XAI_API_KEY",
+    "base_url": "https://api.x.ai/v1",
+    "notes": "Also available as a nexura-openai Preset; this row follows LiteLLM (slug, env names, base).",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    },
+    "unsupported_params": [
+      "web_search_options"
+    ]
+  },
+  "zai": {
+    "api_base_env": "ZAI_API_BASE",
+    "api_key_env": "ZAI_API_KEY",
+    "base_url": "https://api.z.ai/api/paas/v4",
+    "notes": "LiteLLM keeps max_completion_tokens unless it exceeds the model output limit; here it is always renamed. Effort rounding and json_schema emulation are not modelled.",
+    "param_mappings": {
+      "max_completion_tokens": "max_tokens"
+    },
+    "supported_params": [
+      "max_tokens",
+      "max_completion_tokens",
+      "response_format",
+      "stream",
+      "stream_options",
+      "temperature",
+      "top_p",
+      "stop",
+      "tools",
+      "tool_choice",
+      "reasoning_effort"
+    ]
+  }
+}

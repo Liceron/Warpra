@@ -1,0 +1,13 @@
+{/* Light ("Indigo dye") is the default; a stored choice wins; "auto" (stored as '') follows the system. */}
+<script is:inline>
+	(() => {
+		const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('starlight-theme') : null;
+		const theme =
+			stored === 'light' || stored === 'dark'
+				? stored
+				: stored === '' && window.matchMedia('(prefers-color-scheme: dark)').matches
+					? 'dark'
+					: 'light';
+		document.documentElement.dataset.theme = theme;
+	})();
+</script>

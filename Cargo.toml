@@ -1,0 +1,116 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/nexura-*",
+    "crates/providers/*",
+    "warpra/crates/*",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.85"
+license = "Apache-2.0"
+authors = ["Liceron"]
+repository = "https://github.com/Liceron/Warpra"
+
+[workspace.dependencies]
+# internal
+nexura-core = { path = "crates/nexura-core" }
+nexura-macros = { path = "crates/nexura-macros" }
+nexura-llm = { path = "crates/nexura-llm" }
+nexura-agents = { path = "crates/nexura-agents" }
+nexura-mcp = { path = "crates/nexura-mcp" }
+nexura-tools = { path = "crates/nexura-tools" }
+nexura-openai = { path = "crates/providers/nexura-openai" }
+nexura-anthropic = { path = "crates/providers/nexura-anthropic" }
+nexura-gemini = { path = "crates/providers/nexura-gemini" }
+nexura-cohere = { path = "crates/providers/nexura-cohere" }
+nexura-bedrock = { path = "crates/providers/nexura-bedrock" }
+nexura-ollama = { path = "crates/providers/nexura-ollama" }
+warpra = { path = "warpra/crates/warpra" }
+warpra-checkpoint-sqlite = { path = "warpra/crates/warpra-checkpoint-sqlite" }
+warpra-checkpoint-postgres = { path = "warpra/crates/warpra-checkpoint-postgres" }
+warpra-prebuilt = { path = "warpra/crates/warpra-prebuilt" }
+
+# async + core
+tokio = { version = "1", features = ["full"] }
+tokio-util = { version = "0.7", features = ["io", "codec"] }
+tokio-stream = { version = "0.1", features = ["sync"] }
+futures = "0.3"
+async-trait = "0.1"
+async-stream = "0.3"
+pin-project-lite = "0.2"
+bytes = "1"
+
+# serde
+serde = { version = "1", features = ["derive", "rc"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+schemars = "0.8"
+
+# errors / logging
+thiserror = "2"
+anyhow = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "json"] }
+
+# util
+uuid = { version = "1", features = ["v4", "v7", "serde"] }
+chrono = { version = "0.4", default-features = false, features = ["clock", "serde", "std"] }
+chrono-tz = "0.10"
+bcrypt = "0.17"
+quick-xml = "0.37"
+sha2 = "0.10"
+hmac = "0.12"
+hex = "0.4"
+base64 = "0.22"
+rand = "0.8"
+regex = "1"
+once_cell = "1"
+parking_lot = "0.12"
+dashmap = "6"
+indexmap = { version = "2", features = ["serde"] }
+url = "2"
+percent-encoding = "2"
+mime = "0.3"
+glob = "0.3"
+
+# http
+reqwest = { version = "0.12", default-features = false, features = ["json", "stream", "rustls-tls", "multipart", "gzip"] }
+http = "1"
+axum = { version = "0.8", features = ["macros", "ws", "multipart"] }
+tower = "0.5"
+tower-http = { version = "0.6", features = ["cors", "trace", "fs"] }
+
+# storage
+sqlx = { version = "0.8", default-features = false, features = ["runtime-tokio", "tls-rustls", "macros", "json", "uuid", "chrono", "sqlite", "postgres", "migrate"] }
+redis = { version = "0.27", default-features = false, features = ["tokio-comp", "aio"] }
+
+# config files
+serde_norway = "0.9"
+# crypto
+mongodb = "3"
+jsonwebtoken = "9"
+aes-gcm = "0.10"
+ed25519-dalek = { version = "2", features = ["rand_core"] }
+rsa = { version = "0.9", features = ["sha2"] }
+
+# proc macros
+syn = { version = "2", features = ["full"] }
+quote = "1"
+proc-macro2 = "1"
+
+# cli / tests
+clap = { version = "4", features = ["derive", "env"] }
+tempfile = "3"
+wiremock = "0.6"
+
+[profile.dev]
+debug = 0
+incremental = true
+
+[profile.test]
+debug = 0
+
+[profile.dev.package."*"]
+opt-level = 1
